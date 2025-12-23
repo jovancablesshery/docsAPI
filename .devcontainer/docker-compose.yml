@@ -1,0 +1,15 @@
+version: '3'
+
+services:
+  admin_api_workspace:
+    build:
+      context: ..
+      # dockerfile: .devcontainer/Dockerfile
+      dockerfile: .devcontainer/Dockerfile
+    container_name: admin_api_workspace
+
+    volumes:
+      - ../..:/workspaces:cached
+
+    # Overrides default command so things don't shut down after the process ends.
+    command: sleep infinity

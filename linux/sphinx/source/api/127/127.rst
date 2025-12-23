@@ -1,0 +1,81 @@
+https://api.restful-api.dev/objects
+===================================
+
+.. http:get:: https://api.restful-api.dev/objects
+
+**Contoh curl:**
+
+.. code-block:: bash
+
+   curl -X GET "https://api.restful-api.dev/objects"
+
+
+**Deskripsi (AI Generated):**
+
+Baik, saya akan membuat dokumentasi bagian 'Respons' dalam format reStructuredText (.rst) berdasarkan data JSON API yang Anda berikan, dengan mengikuti semua aturan yang telah ditetapkan.
+
+Response
+--------
+
+.. rst-class:: response-details
+
+Response (200):
+
+.. code-block:: json
+
+    {
+        "createdAt": "2024-04-11T14:58:26.521Z",
+        "name": "Awesome Product",
+        "data": {
+            "color": "red",
+            "price": 123,
+            "weight": 200,
+            "height": 10,
+            "width": 20,
+            "description": "This is a great product"
+        },
+        "id": "66170a222f50a985f9b97224",
+        "updatedAt": "2024-04-11T14:58:26.521Z"
+    }
+
+Struktur Data Respons:
+
+.. list-table::
+    :header-rows: 1
+
+    * - Field
+        - Tipe
+        - Deskripsi
+    * - createdAt
+        - string
+        - Timestamp ketika objek dibuat.
+    * - name
+        - string
+        - Nama dari objek.
+    * - data
+        - object
+        - Berisi detail tambahan dari objek.
+    * - data.color
+        - string
+        - Warna dari objek.
+    * - data.price
+        - integer
+        - Harga dari objek.
+    * - data.weight
+        - integer
+        - Berat dari objek.
+    * - data.height
+        - integer
+        - Tinggi dari objek.
+    * - data.width
+        - integer
+        - Lebar dari objek.
+    * - data.description
+        - string
+        - Deskripsi singkat mengenai objek.
+    * - id
+        - string
+        - ID unik dari objek.
+    * - updatedAt
+        - string
+        - Timestamp ketika objek terakhir diperbarui.

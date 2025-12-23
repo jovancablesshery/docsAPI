@@ -1,0 +1,7 @@
+{
+    "php.debug.executablePath": "/home/mariofrans/0koding/admin_api/.vscode/php",
+    "php.executablePath": "/home/mariofrans/0koding/admin_api/.vscode/php",
+    "LaravelExtraIntellisense.phpCommand": "/home/mariofrans/0koding/admin_api/.vscode/php -r \"{code}\""
+}
+
+

@@ -1,0 +1,7 @@
+!.gitignore
+.vscode
+/database/data/*linux/keys/known_hosts
+database/
+jenkins_home/
+linux/keys/
+.env

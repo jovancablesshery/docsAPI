@@ -1,0 +1,113 @@
+networks:
+  admin_api_network:
+
+volumes:
+  jenkins_home:
+  sphinxsearch:
+
+services:
+  # service_database
+  admin_api_service_database:
+    image: mariadb:5.5.62
+    container_name: admin_api_service_database
+    restart: unless-stopped
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: 1
+      MYSQL_ROOT_PASSWORD: ''
+    volumes: 
+      - ./database/data/:/var/lib/mysql/
+      - ./database/init/:/docker-entrypoint-initdb.d/
+    ports:
+      - '3306:3306'
+    networks:
+      - admin_api_network
+      
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+
+  #service_php
+  admin_api_service_php:
+    container_name: admin_api_service_php
+    build:
+      context: .
+      dockerfile: ./php-fpm/Dockerfile
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+        USER_DOCKER: ${USER_DOCKER:-development}
+    restart: unless-stopped
+    volumes:
+      - ./htdocs:/var/www/html/
+    ports:
+      - "2224:22"
+      - "9000:9000"
+    networks:
+      - admin_api_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - admin_api_service_database
+
+  #service_nginx
+  admin_api_service_nginx:
+    container_name: admin_api_service_nginx
+    build:
+      args:
+        - UID=${UID:-1000}
+        - GID=${GID:-1000}
+        - USER_DOCKER=${USER_DOCKER:-development}
+      context: ./nginx
+      dockerfile: Dockerfile
+    dns:
+    - 8.8.8.8
+    restart: unless-stopped
+    ports:
+      - 8030:8030
+    volumes:
+      - ./htdocs:/var/www/html/
+      - ./nginx/conf:/etc/nginx/conf.d/
+      - /home/jovanca/admin_api/linux/sphinx/build/html/:/usr/share/nginx/html:ro
+    networks:
+      - admin_api_network
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    depends_on:
+      - admin_api_service_php
+
+  #service_jenkins
+  admin_api_service_jenkins:
+    container_name: admin_api_service_jenkins
+    build:
+      context: .
+      dockerfile: ./Dockerfile.jenkins
+    restart: unless-stopped
+    ports:
+      - "9080:8080"
+      - "50000:50000"
+      - "2222:22"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - ./linux/keys:/root/.ssh
+      - /home/jovanca/admin_api/htdocs/storage/app/private/api:/var/jenkins_home/api
+      - /home/jovanca/admin_api/linux/sphinx/env:/var/jenkins_home/env
+    networks:
+      - admin_api_network
+    depends_on:
+      - admin_api_service_php
+      - admin_api_service_linux
+
+  #service_linux
+  admin_api_service_linux:
+    container_name: admin_api_service_linux
+    build:
+      context: .
+      dockerfile: ./linux/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ./linux/sphinx:/docs
+      - ./linux/docs/source:/source/api
+    ports:
+      - "8050:8050"
+      - "2223:22"
+    networks:
+      - admin_api_network

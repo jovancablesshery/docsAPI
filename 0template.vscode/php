@@ -1,0 +1,3 @@
+#!/bin/sh
+command="docker exec -i admin_api_service_php php "$@""
+$command

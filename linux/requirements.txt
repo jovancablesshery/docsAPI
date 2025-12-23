@@ -1,0 +1,6 @@
+sphinx
+sphinx_rtd_theme
+sphinxcontrib-httpdomain
+sphinx-autobuild
+sphinxcontrib.openapi
+sphinx_wagtail_theme

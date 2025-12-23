@@ -1,0 +1,16 @@
+FROM jenkins/jenkins:lts-jdk17
+
+USER root
+RUN apt-get update && apt-get install -y \
+    rsync \
+    openssh-client \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /var/jenkins_home/.ssh && chmod 700 /var/jenkins_home/.ssh
+
+COPY ./linux/keys/id_rsa /var/jenkins_home/.ssh/id_rsa
+
+RUN chmod 600 /var/jenkins_home/.ssh/id_rsa \
+    && chown -R jenkins:jenkins /var/jenkins_home/.ssh
+
+EXPOSE 8080 50000

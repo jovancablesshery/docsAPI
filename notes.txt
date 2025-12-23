@@ -1,0 +1,4 @@
+*copy nama folder 0template.vscode jadi .vscode
+*sesuain .vscode/settings.json dengan command "pwd" di terminal
+*sesuain .vscode/php dengan docker container php nya
+*kalo docker container nya belum jalan, jalanin docker nya dan di reopen lagi vscode nya.

@@ -1,0 +1,36 @@
+https://api.restful-api.dev/objects/7
+=====================================
+
+.. http:get:: https://api.restful-api.dev/objects/7
+
+**Contoh curl:**
+
+.. code-block:: bash
+
+   curl -X GET "https://api.restful-api.dev/objects/7"
+
+
+**Deskripsi (AI Generated):**
+
+Response
+--------
+
+.. rst-class:: response-details
+
+Response (200):
+
+.. code-block:: json
+
+    {}
+
+Struktur Data Respons:
+
+.. list-table::
+    :header-rows: 1
+
+    * - Field
+        - Tipe
+        - Deskripsi
+    * -
+        -
+        -

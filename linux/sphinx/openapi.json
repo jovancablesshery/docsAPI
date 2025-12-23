@@ -1,0 +1,63 @@
+{
+	"info": {
+		"_postman_id": "22fe50e0-926e-402c-ac0a-fd96af5f9cfc",
+		"name": "jova",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "7153045"
+	},
+	"item": [
+		{
+			"name": "get token api",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "demo",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "demo",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "client_credential",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://api.rpx.co.id/api_beta/token",
+					"protocol": "http",
+					"host": [
+						"api",
+						"rpx",
+						"co",
+						"id"
+					],
+					"path": [
+						"api_beta",
+						"token"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

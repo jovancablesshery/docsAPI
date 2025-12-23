@@ -1,0 +1,28 @@
+{
+    "info": {
+        "_postman_id": "c16b4de9-99ba-46ec-ba2b-d5b92ccfc36a",
+        "name": "https://api.restful-api.dev/objects",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "_exporter_id": "auto-generated"
+    },
+    "item": [
+        {
+            "name": "https://api.restful-api.dev/objects",
+            "request": {
+                "auth": {
+                    "type": "no-auth",
+                    "basic": []
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                    "mode": "none"
+                },
+                "url": ""
+            },
+            "response": [
+                []
+            ]
+        }
+    ]
+}

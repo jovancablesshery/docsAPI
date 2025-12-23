@@ -1,0 +1,9 @@
+linux/sphinx/env
+
+__pycache__/
+*.pyc
+
+*.log
+*.tmp
+
+.env
